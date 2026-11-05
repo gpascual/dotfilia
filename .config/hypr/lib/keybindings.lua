@@ -14,7 +14,6 @@ local lock        = "hyprlock"
 ---------------------
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
-local smw = hl.plugin.split_monitor_workspaces
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(terminal))
@@ -139,7 +138,7 @@ for i = 1, 8 do
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 hl.bind(mainMod .. " + 9" , hl.dsp.focus({ workspace = 9, on_current_monitor = true }))
-hl.bind(mainMod .. " + 0" , hl.dsp.focus({ workspace = 9, on_current_monitor = true }))
+hl.bind(mainMod .. " + 0" , hl.dsp.focus({ workspace = 10, on_current_monitor = true }))
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))

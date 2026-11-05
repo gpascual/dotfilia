@@ -93,20 +93,21 @@ end
 
 hl.on("hyprland.start", function ()
   -- Plugins
-  hl.exec_cmd("hyprpm reload -n")
+  -- hl.exec_cmd("hyprpm reload -n")
 
   -- monitors
   hl.exec_cmd("kanshi")
 
   -- other apps start
   hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-  hl.exec_cmd("ibus --type wayland start")
+  hl.exec_cmd("ibus exit; ibus --type wayland start")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
   hl.exec_cmd("waybar & hyprpaper")
   hl.exec_cmd("dunst")
   hl.exec_cmd("nm-applet")
   hl.exec_cmd("systemctl is-active --quiet bluetooth && blueman-applet") -- bluetooth
+  hl.exec_cmd("netbird-ui") -- Private hosted VPN
 end)
 
 
@@ -140,8 +141,13 @@ hl.config({
     },
 })
 
--- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
+hl.permission("/usr/(bin|local/bin)/flameshot", "screencopy", "allow")
+hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
+hl.permission("/usr/(bin|local/bin)/slack", "screencopy", "allow")
+hl.permission("/usr/lib/slack/slack", "screencopy", "allow")
+hl.permission("/usr/bin/chromium", "screencopy", "allow")
 hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
+hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-gtk", "screencopy", "allow")
 hl.permission("/usr/bin/hyprlock", "screencopy", "allow")
 hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
@@ -213,6 +219,7 @@ hl.config({
         kb_rules   = "",
 
         follow_mouse = 0,
+        float_switch_override_focus = 0,
 
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
